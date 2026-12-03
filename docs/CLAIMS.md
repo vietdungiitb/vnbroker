@@ -519,4 +519,4 @@ that su chay khong; `order_detail`/`executions`/`order_history` co doi
 
 | agent | branch | files | status | since | note |
 |---|---|---|---|---|---|
-| coord-port-1203 | feat/VNBROKER-COORD-PORT-1203 | .opencode/skills/workflow-dev-loop/SKILL.md, docs/CLAIMS.md | in-progress | 2026-12-03 | base origin/main@5a73459; port lop dieu phoi (coordinator overlay) tu chart; skill-only, khong cham deny-list; Lessons ap dung: [L-P03, L-P04, L-P05, L-E01] |
+| coord-port-1203 | feat/VNBROKER-COORD-PORT-1203 | .opencode/skills/workflow-dev-loop/SKILL.md, docs/CLAIMS.md, docs/AGENT_PROTOCOL.md, CHANGELOG.md | done (merged + tag v3.11.1) | 2026-12-03 | 2026-12-03 | base origin/main@5a73459; coordinator overlay + AGENT_PROTOCOL pointer + CHANGELOG v3.11.1; merge OWNER-AUTH theo lenh Owner truc tiep |

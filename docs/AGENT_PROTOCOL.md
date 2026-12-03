@@ -5,6 +5,9 @@ chung; **file này ghi đè** mọi chỗ mặc định không khớp với vnbr
 
 > **Lessons áp dụng: [L-E02, L-E07, L-P01, L-P03, L-P04, L-P06]**
 
+> Vòng dev chuẩn: skill `workflow-dev-loop` tại `.opencode/skills/workflow-dev-loop/SKILL.md`
+> (nạp bằng quy ước văn bản — repo chưa có `opencode.json`); SSOT vẫn là file này + `CLAUDE.md`.
+
 ## 0. Vì sao file này tồn tại
 
 Skill nói: "Always check the repo first. The skill's per-repo table is a starting

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+### v3.11.1 - workflow-dev-loop skill, coordinator overlay (docs-only, 2026-12-03)
+
+- New: `.opencode/skills/workflow-dev-loop/SKILL.md` (124 lines) — 9-step loop tuned for vnbroker (main-base, check-overlap, check_all.ps1, broker-risk) + coordinator overlay (Mode A workstreams, brief-contract, rate-limit replacement, media-input exception).
+- `docs/AGENT_PROTOCOL.md`: 1-line pointer to the skill (SSOT unchanged: this file + `CLAUDE.md`).
+- No product change; version files stay 3.11.0 (tag marks the merge point per merge-tag rule).
+
 ### v3.11.0 — Rate-limit failover và bulk work-queue (2026-11-27)
 
 - HTTP `418` (VCI) và `429` đều là `RateLimitError` giữ `retry_after`; async client **không retry cùng provider** (chỉ retry `>=500`).
