@@ -20,7 +20,11 @@ POLL_INTERVAL: float = 0.01
 
 
 class TokenBucketRateLimiter:
-    """Thread-safe token bucket rate limiter."""
+    """Thread-safe token bucket rate limiter.
+
+    ``rate`` is measured in **tokens per second** - callers holding a
+    requests-per-minute budget must divide by 60 before constructing.
+    """
 
     @property
     def rate(self) -> float:

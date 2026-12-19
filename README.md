@@ -2,6 +2,8 @@
 
 Thư viện Python cho dữ liệu, phân tích và tự động hóa nghiệp vụ chứng khoán Việt Nam.
 
+> **v3.12.0** — Hardening DNSE WS/REST: API callback công khai (`on_message=`/`set_message_handler`), enforce `PONG_DEADLINE_SECONDS`, `connection_expired` đóng socket để reader loop reconnect, cancel task cũ khi reconnect, dispatch qua queue bounded không chặn reader; DNSE HTTP dùng 1 Session pooling và expose `X-RateLimit-*`; async limiter đúng đơn vị token/giây. ⚠️ **Breaking** với caller trực tiếp `DNSECompany`/`DNSEFinance` (empty DataFrame → `NotImplementedError`; facade `Company`/`Finance` không đổi) — xem migration trong CHANGELOG.
+>
 > **v3.11.0** — Bulk chịu rate-limit: `418`/`429` → `RateLimitError` giữ `retry_after`, async không retry cùng provider; `BulkRouter` requeue symbol sang provider khác trong cùng lời gọi; token bucket dùng chung sync/async, inject được; `api/bulk` đếm `dropped_frames`. Không breaking change.
 >
 > **v3.10.0** — Sửa 4 bug CafeF reference: `bulk_year` clamp `EndDate` về hôm nay + `end_date/use_cache` + `bulk_range`; cache TTL; `reconcile_prices(..., exchange=...)` cho HNX/UPCOM.

@@ -1,16 +1,22 @@
 """
 vnbroker/explorer/dnse/finance.py
 
-DNSE Finance provider - fallback implementation since DNSE OpenAPI
-does not provide financial statement endpoints.
+DNSE Finance provider stub.
 
-Returns empty DataFrames with proper schema to maintain API compatibility.
+DNSE's OpenAPI does not expose financial-statement endpoints. Every data
+method raises ``NotImplementedError`` instead of returning an empty
+DataFrame: an empty frame looked like "no data" and hid the unsupported
+provider.
+
+Use VCI, KBS or TCBS for financial data. The ``Finance`` facade loads KBS
+directly for ``source="DNSE"`` (``common/data.py``), so only direct callers of
+``DNSEFinance`` see the new error.
 """
 
 from __future__ import annotations
 
 import os
-from typing import Optional
+from typing import NoReturn, Optional
 
 import pandas as pd
 
@@ -18,45 +24,22 @@ from vnbroker.core.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-# Standard column schemas for financial data (matching VCI/KBS/TCBS output)
-# Financial reports have: item, item_en, item_id, period1, period2, ...
-_BALANCE_SHEET_COLUMNS = [
-    "item",
-    "item_en",
-    "item_id",
-]
-
-_INCOME_STATEMENT_COLUMNS = [
-    "item",
-    "item_en",
-    "item_id",
-]
-
-_CASH_FLOW_COLUMNS = [
-    "item",
-    "item_en",
-    "item_id",
-]
-
-_RATIO_COLUMNS = [
-    "item",
-    "item_en",
-    "item_id",
-]
-
 
 class DNSEFinance:
     """
-    DNSE Finance provider - fallback implementation.
+    DNSE Finance provider stub.
 
-    DNSE OpenAPI does not provide financial statement endpoints.
-    This provider returns empty DataFrames with standard schemas
-    to maintain API compatibility with other providers (VCI, KBS, TCBS).
+    DNSE OpenAPI has no financial-statement endpoints, so every data method
+    raises ``NotImplementedError``. The constructor still validates
+    credentials for ``ProviderRegistry`` compatibility.
+
+    Migration: code that called ``DNSEFinance`` directly used to receive an
+    empty DataFrame; it now receives ``NotImplementedError``. Catch it or use
+    another source.
 
     Usage:
         >>> finance = DNSEFinance("VNM", api_key="...", api_secret="...")
-        >>> df = finance.balance_sheet()
-        >>> print(df.columns)  # Standard columns, empty DataFrame
+        >>> finance.balance_sheet()  # raises NotImplementedError
     """
 
     def __init__(
@@ -99,23 +82,17 @@ class DNSEFinance:
 
         if self.show_log:
             logger.info(
-                "DNSEFinance initialized for %s (fallback mode - DNSE OpenAPI does not support financial endpoints)",
+                "DNSEFinance initialized for %s (stub - DNSE OpenAPI has no financial endpoints)",
                 self.symbol,
             )
 
-    def _empty_df(self, columns: list[str]) -> pd.DataFrame:
-        """Return empty DataFrame with specified columns."""
-        return pd.DataFrame(columns=columns)
-
-    def _log_fallback(self, method_name: str) -> None:
-        """Log fallback message."""
-        if self.show_log:
-            logger.warning(
-                "DNSEFinance.%s() called for %s - DNSE OpenAPI does not support financial endpoints. "
-                "Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.",
-                method_name,
-                self.symbol,
-            )
+    def _raise_unsupported(self, method: str) -> NoReturn:
+        """Fail honestly: the provider has no endpoint for this data."""
+        raise NotImplementedError(
+            f"DNSEFinance.{method}() is not supported: DNSE OpenAPI has no "
+            f"financial statement endpoints. Use VCI, KBS or TCBS instead "
+            f"(the Finance facade loads KBS directly for source='DNSE')."
+        )
 
     def balance_sheet(
         self,
@@ -126,21 +103,8 @@ class DNSEFinance:
         display_mode=None,
         **kwargs,
     ) -> pd.DataFrame:
-        """
-        Retrieve balance sheet data.
-
-        Args:
-            period: Report period ('year' or 'quarter')
-            lang: Language ('vi' or 'en')
-            dropna: Drop columns with all zero values
-            show_log: Show log messages
-            display_mode: Display mode for columns (compatibility with KBS FieldDisplayMode)
-
-        Returns:
-            pd.DataFrame: Empty DataFrame with standard balance sheet columns.
-        """
-        self._log_fallback("balance_sheet")
-        return self._empty_df(_BALANCE_SHEET_COLUMNS)
+        """Retrieve balance sheet data (unsupported on DNSE)."""
+        self._raise_unsupported("balance_sheet")
 
     def income_statement(
         self,
@@ -151,21 +115,8 @@ class DNSEFinance:
         display_mode=None,
         **kwargs,
     ) -> pd.DataFrame:
-        """
-        Retrieve income statement data.
-
-        Args:
-            period: Report period ('year' or 'quarter')
-            lang: Language ('vi' or 'en')
-            dropna: Drop columns with all zero values
-            show_log: Show log messages
-            display_mode: Display mode for columns
-
-        Returns:
-            pd.DataFrame: Empty DataFrame with standard income statement columns.
-        """
-        self._log_fallback("income_statement")
-        return self._empty_df(_INCOME_STATEMENT_COLUMNS)
+        """Retrieve income statement data (unsupported on DNSE)."""
+        self._raise_unsupported("income_statement")
 
     def cash_flow(
         self,
@@ -176,21 +127,8 @@ class DNSEFinance:
         display_mode=None,
         **kwargs,
     ) -> pd.DataFrame:
-        """
-        Retrieve cash flow statement data.
-
-        Args:
-            period: Report period ('year' or 'quarter')
-            lang: Language ('vi' or 'en')
-            dropna: Drop columns with all zero values
-            show_log: Show log messages
-            display_mode: Display mode for columns
-
-        Returns:
-            pd.DataFrame: Empty DataFrame with standard cash flow columns.
-        """
-        self._log_fallback("cash_flow")
-        return self._empty_df(_CASH_FLOW_COLUMNS)
+        """Retrieve cash flow statement data (unsupported on DNSE)."""
+        self._raise_unsupported("cash_flow")
 
     def ratio(
         self,
@@ -201,25 +139,12 @@ class DNSEFinance:
         display_mode=None,
         **kwargs,
     ) -> pd.DataFrame:
-        """
-        Retrieve financial ratios data.
-
-        Args:
-            period: Report period ('year' or 'quarter')
-            lang: Language ('vi' or 'en')
-            dropna: Drop columns with all zero values
-            show_log: Show log messages
-            display_mode: Display mode for columns
-
-        Returns:
-            pd.DataFrame: Empty DataFrame with standard ratio columns.
-        """
-        self._log_fallback("ratio")
-        return self._empty_df(_RATIO_COLUMNS)
+        """Retrieve financial ratios data (unsupported on DNSE)."""
+        self._raise_unsupported("ratio")
 
     def financial_ratios(self, *args, **kwargs) -> pd.DataFrame:
-        """Alias for ratio() for backward compatibility."""
-        return self.ratio(*args, **kwargs)
+        """Alias for ratio() for backward compatibility (unsupported on DNSE)."""
+        self._raise_unsupported("financial_ratios")
 
 
 # Register provider

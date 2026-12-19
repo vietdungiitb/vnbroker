@@ -99,10 +99,19 @@ VERSION_REQUIREMENTS: Dict[str, Dict[str, str]] = {
     "3.9.0": {},
     "3.10.0": {},
     "3.11.0": {},
+    "3.12.0": {},
 }
 
 # Version-specific notices for user
 VERSION_NOTICES = {
+    "3.12.0": {
+        "title": "vnbroker 3.12.0 - DNSE WS/REST hardening",
+        "release_url": "https://github.com/vietdungiitb/vnbroker/releases/tag/v3.12.0",
+        "critical_notices": [
+            "DNSECompany/DNSEFinance now raise NotImplementedError instead of returning an empty DataFrame; the Company/Finance facade fallback is unchanged.",
+            "DNSE WebSocket has a public on_message=/set_message_handler callback; pong deadline and connection_expired now close the socket so the reader loop reconnects.",
+        ],
+    },
     "3.11.0": {
         "title": "vnbroker 3.11.0 - Rate-limit failover và bulk work-queue",
         "release_url": "https://github.com/vietdungiitb/vnbroker/releases/tag/v3.11.0",

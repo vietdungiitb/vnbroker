@@ -420,8 +420,10 @@ async def async_send_request(
     _record_request_started(selected_proxy)
 
     # Shared per-provider budget — sync client dùng cùng registry này (D-05/AC4).
+    # Registry nhận rate theo token/giây (rate_limiter.py), nên RPM phải chia 60;
+    # truyền thẳng RPM sẽ cho bucket nhanh gấp 60 lần khai báo.
     async with get_provider_limiter(
-        urlsplit(url).netloc or "default", Config.RATE_LIMIT_RPM
+        urlsplit(url).netloc or "default", Config.RATE_LIMIT_RPM / 60.0
     ):
         client = await async_client_mgr.get_client(selected_proxy)
         return await _send_with_retry(

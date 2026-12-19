@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import json
 import time
+from typing import Dict, Optional
 from urllib.parse import urlencode
 
 import requests
+from requests.adapters import HTTPAdapter
 
 from .config import DNSEConfig
 from .errors import DNSETransportError, raise_for_status
@@ -14,6 +16,15 @@ from ..constants import validate_query
 
 #: HTTP verbs that change server state. GET/HEAD/OPTIONS never do.
 WRITE_VERBS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+
+#: Response headers carrying the provider's rate-limit budget. Read with
+#: ``.get()``: a missing header must leave the key absent, never raise
+#: KeyError (L-R03).
+RATE_LIMIT_HEADERS = (
+    "X-RateLimit-Limit",
+    "X-RateLimit-Remaining",
+    "X-RateLimit-Reset",
+)
 
 #: Paths that write verbs are allowed on without an explicit opt-in.
 #:
@@ -43,6 +54,55 @@ class DNSEHttpClient:
         #     is one hole. Deciding from the verb cannot be forgotten, because
         #     there is nothing to remember.
         self._write_enabled = write_enabled
+        #: One pooled session per client (lazy: instances built with
+        #: ``__new__`` in tests have neither attribute until first use).
+        self._session: Optional[requests.Session] = None
+        #: Last seen X-RateLimit-* headers (a copy is exposed).
+        self._last_rate_limit: Dict[str, str] = {}
+
+    def _get_session(self) -> requests.Session:
+        """Return the pooled session, creating it on first use.
+
+        Uses ``getattr`` because tests construct instances with ``__new__``
+        (``test_write_gate_layer.py``), which never runs ``__init__``.
+
+        Caveat: ``requests.Session`` is not documented as thread-safe. One
+        client is expected to be used from one thread; if contention is ever
+        measured, move to a per-thread session in a later slice.
+        """
+        session = getattr(self, "_session", None)
+        if session is None:
+            session = requests.Session()
+            adapter = HTTPAdapter(pool_connections=10, pool_maxsize=20)
+            session.mount("http://", adapter)
+            session.mount("https://", adapter)
+            self._session = session
+        return session
+
+    @property
+    def last_rate_limit(self) -> Dict[str, str]:
+        """X-RateLimit-* headers from the latest response (a copy).
+
+        Only headers the server actually sent are present - a missing header
+        is an absent key, not a KeyError and not a zero.
+        """
+        return dict(getattr(self, "_last_rate_limit", {}))
+
+    def _capture_rate_limit(self, response: requests.Response) -> None:
+        headers = getattr(response, "headers", None) or {}
+        captured: Dict[str, str] = {}
+        for name in RATE_LIMIT_HEADERS:
+            value = headers.get(name)
+            if value is not None:
+                captured[name] = value
+        self._last_rate_limit = captured
+
+    def close(self) -> None:
+        """Close the pooled session (idempotent)."""
+        session = getattr(self, "_session", None)
+        if session is not None:
+            session.close()
+            self._session = None
 
     def enable_write(self, enabled: bool = True) -> None:
         """Allow (or forbid) state-changing requests.
@@ -143,7 +203,7 @@ class DNSEHttpClient:
 
         started = time.perf_counter()
         try:
-            response = requests.request(
+            response = self._get_session().request(
                 method=method,
                 url=url,
                 headers=req_headers,
@@ -154,6 +214,9 @@ class DNSEHttpClient:
             raise DNSETransportError(str(exc)) from exc
         finally:
             _ = time.perf_counter() - started
+
+        # Before parsing or raising: an error response carries the budget too.
+        self._capture_rate_limit(response)
 
         text = response.text or ""
         parsed = None

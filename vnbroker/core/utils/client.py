@@ -39,6 +39,11 @@ def configure_rate_limiter(rate: float, capacity: Optional[float] = None) -> Non
     """
     Enable and configure the client-side rate limiter.
 
+    The sync limiter is **OFF by default** (``_rate_limiter is None``):
+    enabling it throttles every sync request of the process, so it must be an
+    explicit choice. The async path already throttles through the shared
+    per-provider bucket. Call this once at startup to opt in.
+
     Args:
         rate: Tokens added per second
         capacity: Bucket capacity (default: rate)
@@ -49,7 +54,12 @@ def configure_rate_limiter(rate: float, capacity: Optional[float] = None) -> Non
 
 
 def get_rate_limiter() -> Optional[TokenBucketRateLimiter]:
-    """Get the current rate limiter instance (None if disabled)."""
+    """Get the current rate limiter instance.
+
+    Returns:
+        The limiter configured by :func:`configure_rate_limiter`, or ``None``
+        when the sync limiter is disabled - which is the default.
+    """
     return _rate_limiter
 
 

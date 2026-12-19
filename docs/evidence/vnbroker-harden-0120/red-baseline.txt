@@ -1,0 +1,2208 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\Mujoco Projects\wt\vnbroker-harden-0120\.venv\Scripts\python.exe
+rootdir: D:\Mujoco Projects\wt\vnbroker-harden-0120
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, timeout-2.4.0
+collecting ... collected 99 items
+
+tests/unit/connector/dnse/test_ws_public_handler.py::test_on_message_is_a_keyword_only_constructor_parameter FAILED [  1%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_on_message_receives_data_frames FAILED [  2%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_set_message_handler_replaces_the_callback FAILED [  3%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_set_message_handler_none_removes_the_callback FAILED [  4%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_legacy_setattr_still_routes_frames PASSED [  5%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_legacy_run_handler_still_routes_frames PASSED [  6%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_async_handler_is_awaited FAILED [  7%]
+tests/unit/connector/dnse/test_ws_public_handler.py::test_frames_without_a_T_field_are_still_dropped FAILED [  8%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_slow_pong_closes_the_socket_and_reconnects_exactly_once FAILED [  9%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_failing_pong_send_closes_the_socket_and_reconnects_exactly_once FAILED [ 10%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_a_pong_within_the_deadline_keeps_the_socket_open PASSED [ 11%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_connection_expired_closes_the_socket_and_reconnects_exactly_once FAILED [ 12%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_second_connect_cancels_the_first_background_tasks FAILED [ 13%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_reconnect_from_the_reader_loop_leaves_one_reader_and_one_heartbeat PASSED [ 14%]
+tests/unit/connector/dnse/test_ws_lifecycle.py::test_disconnect_cancels_both_background_tasks PASSED [ 15%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_a_blocked_handler_does_not_block_pong_or_the_next_frame FAILED [ 16%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_fifo_order_is_preserved FAILED [ 17%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_full_queue_drops_and_counts_instead_of_blocking FAILED [ 18%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_handler_exception_does_not_kill_the_consumer FAILED [ 19%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_sync_handler_is_called_without_being_awaited FAILED [ 20%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_the_handler_is_read_at_consume_time FAILED [ 21%]
+tests/unit/connector/dnse/test_ws_dispatch.py::test_start_and_stop_are_idempotent FAILED [ 22%]
+tests/unit/connector/dnse/test_ws_backward_compat.py::test_the_documented_import_surface_still_resolves PASSED [ 23%]
+tests/unit/connector/dnse/test_ws_backward_compat.py::test_config_constructor_keeps_its_positional_order PASSED [ 24%]
+tests/unit/connector/dnse/test_ws_backward_compat.py::test_subscribe_wire_payload_is_unchanged PASSED [ 25%]
+tests/unit/connector/dnse/test_ws_backward_compat.py::test_channel_helpers_are_still_callable_on_the_client PASSED [ 26%]
+tests/unit/connector/dnse/test_ws_backward_compat.py::test_validate_subscription_args_is_still_reachable PASSED [ 27%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_reads_the_three_documented_variables FAILED [ 28%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_without_base_url_uses_the_default FAILED [ 29%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_names_the_missing_variable FAILED [ 30%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_rejects_blank_values FAILED [ 31%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_config_documents_its_attributes FAILED [ 32%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_wire_name_examples_are_documented_on_subscribe FAILED [ 33%]
+tests/unit/connector/dnse/test_dnse_config_helper.py::test_a_colon_shaped_channel_is_rejected_with_the_correct_format PASSED [ 34%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_two_requests_reuse_one_session FAILED [ 35%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_the_session_is_created_once_and_mounts_a_pooled_adapter FAILED [ 36%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_get_session_supports_instances_built_with___new__ FAILED [ 37%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_close_closes_the_session_and_is_idempotent FAILED [ 38%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_last_rate_limit_reads_the_three_headers FAILED [ 39%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_last_rate_limit_returns_a_copy FAILED [ 40%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_missing_headers_leave_keys_absent_without_keyerror FAILED [ 41%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_error_response_still_updates_the_rate_limit_map FAILED [ 42%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_dnse_client_exposes_last_rate_limit FAILED [ 43%]
+tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_dnse_client_close_closes_the_http_session FAILED [ 44%]
+tests/unit/core/test_async_limiter_units.py::test_async_request_passes_rpm_as_tokens_per_second FAILED [ 45%]
+tests/unit/core/test_async_limiter_units.py::test_token_bucket_rate_is_tokens_per_second PASSED [ 46%]
+tests/unit/core/test_sync_limiter_default.py::test_the_sync_limiter_is_disabled_by_default PASSED [ 47%]
+tests/unit/core/test_sync_limiter_default.py::test_configure_rate_limiter_enables_it PASSED [ 48%]
+tests/unit/core/test_sync_limiter_default.py::test_send_request_does_not_throttle_when_the_limiter_is_off PASSED [ 49%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyInit::test_raises_without_credentials PASSED [ 50%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyInit::test_accepts_direct_credentials PASSED [ 51%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyInit::test_accepts_env_credentials PASSED [ 52%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyInit::test_symbol_uppercase PASSED [ 53%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyInit::test_show_log_flag PASSED [ 54%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[overview] FAILED [ 55%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[shareholders] FAILED [ 56%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[officers] FAILED [ 57%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[subsidiaries] FAILED [ 58%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[affiliate] FAILED [ 59%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[news] FAILED [ 60%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[events] FAILED [ 61%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[trading_stats] FAILED [ 62%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[ratio_summary] FAILED [ 63%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[overview] FAILED [ 64%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[shareholders] FAILED [ 65%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[officers] FAILED [ 66%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[subsidiaries] FAILED [ 67%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[affiliate] FAILED [ 68%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[news] FAILED [ 69%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[events] FAILED [ 70%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[trading_stats] FAILED [ 71%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[ratio_summary] FAILED [ 72%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_all_methods_accept_kwargs FAILED [ 73%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyLogging::test_logs_info_on_init_when_show_log_true PASSED [ 74%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyProviderRegistry::test_provider_registered PASSED [ 75%]
+tests/unit/explorer/dnse/test_company.py::TestDNSECompanyProviderRegistry::test_provider_class_correct PASSED [ 76%]
+tests/unit/explorer/dnse/test_company.py::TestCompanyFacadeFallback::test_company_source_dnse_falls_back_to_kbs PASSED [ 77%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_raises_without_credentials PASSED [ 78%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_accepts_direct_credentials PASSED [ 79%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_accepts_env_credentials PASSED [ 80%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_symbol_uppercase PASSED [ 81%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_period_stored PASSED [ 82%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_get_all_stored PASSED [ 83%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceInit::test_show_log_flag PASSED [ 84%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[balance_sheet] FAILED [ 85%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[income_statement] FAILED [ 86%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[cash_flow] FAILED [ 87%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[ratio] FAILED [ 88%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[financial_ratios] FAILED [ 89%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[balance_sheet] FAILED [ 90%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[income_statement] FAILED [ 91%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[cash_flow] FAILED [ 92%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[ratio] FAILED [ 93%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_all_methods_accept_kwargs FAILED [ 94%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceLogging::test_logs_info_on_init_when_show_log_true PASSED [ 95%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceProviderRegistry::test_provider_registered PASSED [ 96%]
+tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceProviderRegistry::test_provider_class_correct PASSED [ 97%]
+tests/unit/explorer/dnse/test_finance.py::TestFinanceFacade::test_finance_source_dnse_loads_kbs PASSED [ 98%]
+tests/unit/explorer/dnse/test_finance.py::TestFinanceFacade::test_financial_shim_still_aliases_the_stub PASSED [100%]
+
+================================== FAILURES ===================================
+___________ test_on_message_is_a_keyword_only_constructor_parameter ___________
+
+    def test_on_message_is_a_keyword_only_constructor_parameter():
+>       parameter = inspect.signature(DNSEWebSocketClient.__init__).parameters["on_message"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:34: KeyError
+____________________ test_on_message_receives_data_frames _____________________
+
+    def test_on_message_receives_data_frames():
+        async def body():
+            seen = []
+            client = make_client(
+                on_message=lambda channel, data: seen.append((channel, data))
+            )
+            _connected(client)
+            await client._handle_message({"T": 4, "symbol": "ACB"})
+            assert seen == [("4", {"T": 4, "symbol": "ACB"})]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_public_handler.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_public_handler.py:42: in body
+    client = make_client(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kwargs = {'on_message': <function test_on_message_receives_data_frames.<locals>.body.<locals>.<lambda> at 0x000001B7BB07C220>}
+
+    def make_client(**kwargs) -> DNSEWebSocketClient:
+>       return DNSEWebSocketClient(
+            DNSEConfig(api_key="ak-test", api_secret="sk-test"), **kwargs
+        )
+E       TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:21: TypeError
+_______________ test_set_message_handler_replaces_the_callback ________________
+
+    def test_set_message_handler_replaces_the_callback():
+        async def body():
+            seen_a, seen_b = [], []
+            client = make_client(on_message=lambda channel, data: seen_a.append(channel))
+            _connected(client)
+            client.set_message_handler(lambda channel, data: seen_b.append(channel))
+            await client._handle_message({"T": 4})
+            assert seen_a == []
+            assert seen_b == ["4"]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_public_handler.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_public_handler.py:55: in body
+    client = make_client(on_message=lambda channel, data: seen_a.append(channel))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kwargs = {'on_message': <function test_set_message_handler_replaces_the_callback.<locals>.body.<locals>.<lambda> at 0x000001B7B9EC7F60>}
+
+    def make_client(**kwargs) -> DNSEWebSocketClient:
+>       return DNSEWebSocketClient(
+            DNSEConfig(api_key="ak-test", api_secret="sk-test"), **kwargs
+        )
+E       TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:21: TypeError
+_____________ test_set_message_handler_none_removes_the_callback ______________
+
+    def test_set_message_handler_none_removes_the_callback():
+        async def body():
+            seen = []
+            client = make_client(on_message=lambda channel, data: seen.append(channel))
+            _connected(client)
+            client.set_message_handler(None)
+            await client._handle_message({"T": 4})
+            assert seen == []
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_public_handler.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_public_handler.py:68: in body
+    client = make_client(on_message=lambda channel, data: seen.append(channel))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kwargs = {'on_message': <function test_set_message_handler_none_removes_the_callback.<locals>.body.<locals>.<lambda> at 0x000001B7BB04F1A0>}
+
+    def make_client(**kwargs) -> DNSEWebSocketClient:
+>       return DNSEWebSocketClient(
+            DNSEConfig(api_key="ak-test", api_secret="sk-test"), **kwargs
+        )
+E       TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:21: TypeError
+________________________ test_async_handler_is_awaited ________________________
+
+    def test_async_handler_is_awaited():
+        async def body():
+            seen = []
+    
+            async def handler(channel, data):
+                await asyncio.sleep(0)
+                seen.append(channel)
+    
+            client = make_client(on_message=handler)
+            _connected(client)
+            await client._handle_message({"T": 4})
+            assert seen == ["4"]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_public_handler.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_public_handler.py:113: in body
+    client = make_client(on_message=handler)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kwargs = {'on_message': <function test_async_handler_is_awaited.<locals>.body.<locals>.handler at 0x000001B7B9F1C040>}
+
+    def make_client(**kwargs) -> DNSEWebSocketClient:
+>       return DNSEWebSocketClient(
+            DNSEConfig(api_key="ak-test", api_secret="sk-test"), **kwargs
+        )
+E       TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:21: TypeError
+_______________ test_frames_without_a_T_field_are_still_dropped _______________
+
+    def test_frames_without_a_T_field_are_still_dropped():
+        async def body():
+            seen = []
+            client = make_client(on_message=lambda channel, data: seen.append(channel))
+            _connected(client)
+            await client._handle_message({"symbol": "ACB"})
+            assert seen == []
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_public_handler.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_public_handler.py:124: in body
+    client = make_client(on_message=lambda channel, data: seen.append(channel))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kwargs = {'on_message': <function test_frames_without_a_T_field_are_still_dropped.<locals>.body.<locals>.<lambda> at 0x000001B7BB04EDE0>}
+
+    def make_client(**kwargs) -> DNSEWebSocketClient:
+>       return DNSEWebSocketClient(
+            DNSEConfig(api_key="ak-test", api_secret="sk-test"), **kwargs
+        )
+E       TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+
+tests\unit\connector\dnse\test_ws_public_handler.py:21: TypeError
+________ test_slow_pong_closes_the_socket_and_reconnects_exactly_once _________
+
+fut = <Task cancelled name='Task-24' coro=<DNSEWebSocketClient._reader_loop() done, defined at D:\Mujoco Projects\wt\vnbroker-harden-0120\vnbroker\connector\dnse\websocket.py:437>>
+timeout = 5
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        If the task suppresses the cancellation and returns a value instead,
+        that value is returned.
+    
+        This function is a coroutine.
+        """
+        # The special case for timeout <= 0 is for the following case:
+        #
+        # async def test_waitfor():
+        #     func_started = False
+        #
+        #     async def func():
+        #         nonlocal func_started
+        #         func_started = True
+        #
+        #     try:
+        #         await asyncio.wait_for(func(), 0)
+        #     except asyncio.TimeoutError:
+        #         assert not func_started
+        #     else:
+        #         assert False
+        #
+        # asyncio.run(test_waitfor())
+    
+    
+        if timeout is not None and timeout <= 0:
+            fut = ensure_future(fut)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise TimeoutError from exc
+    
+        async with timeouts.timeout(timeout):
+>           return await fut
+                   ^^^^^^^^^
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\websocket.py:440: in _reader_loop
+    raw = await self._ws.recv()
+          ^^^^^^^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\ws_fakes.py:55: in recv
+    item = await self.queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Queue at 0x1b7b9f3bb10 maxsize=0 tasks=1>
+
+    async def get(self):
+        """Remove and return an item from the queue.
+    
+        If queue is empty, wait until an item is available.
+    
+        Raises QueueShutDown if the queue has been shut down and is empty,
+        or if the queue has been shut down immediately.
+        """
+        while self.empty():
+            if self._is_shutdown and self.empty():
+                raise QueueShutDown
+            getter = self._get_loop().create_future()
+            self._getters.append(getter)
+            try:
+>               await getter
+E               asyncio.exceptions.CancelledError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\queues.py:186: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+    def test_slow_pong_closes_the_socket_and_reconnects_exactly_once():
+        async def body():
+            client = make_client()
+            client.PONG_DEADLINE_SECONDS = 0.05
+            fake = FakeWS(send_delay=1.0)
+            reader, calls = await _start_reader(client, fake)
+    
+            fake.push({"action": "ping", "timestamp": 1750000000123})
+            await asyncio.wait_for(reader, timeout=5)
+    
+            assert fake.closed, "a pong past the deadline must close the socket"
+            assert calls == [1], "the reader loop must reconnect exactly once"
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_lifecycle.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_lifecycle.py:54: in body
+    await asyncio.wait_for(reader, timeout=5)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:506: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x000001B7BB148100>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is not None:
+                # Since there are no new cancel requests, we're
+                # handling this.
+                if issubclass(exc_type, exceptions.CancelledError):
+>                   raise TimeoutError from exc_val
+E                   TimeoutError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\timeouts.py:117: TimeoutError
+____ test_failing_pong_send_closes_the_socket_and_reconnects_exactly_once _____
+
+fut = <Task cancelled name='Task-28' coro=<DNSEWebSocketClient._reader_loop() done, defined at D:\Mujoco Projects\wt\vnbroker-harden-0120\vnbroker\connector\dnse\websocket.py:437>>
+timeout = 5
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        If the task suppresses the cancellation and returns a value instead,
+        that value is returned.
+    
+        This function is a coroutine.
+        """
+        # The special case for timeout <= 0 is for the following case:
+        #
+        # async def test_waitfor():
+        #     func_started = False
+        #
+        #     async def func():
+        #         nonlocal func_started
+        #         func_started = True
+        #
+        #     try:
+        #         await asyncio.wait_for(func(), 0)
+        #     except asyncio.TimeoutError:
+        #         assert not func_started
+        #     else:
+        #         assert False
+        #
+        # asyncio.run(test_waitfor())
+    
+    
+        if timeout is not None and timeout <= 0:
+            fut = ensure_future(fut)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise TimeoutError from exc
+    
+        async with timeouts.timeout(timeout):
+>           return await fut
+                   ^^^^^^^^^
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\websocket.py:440: in _reader_loop
+    raw = await self._ws.recv()
+          ^^^^^^^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\ws_fakes.py:55: in recv
+    item = await self.queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Queue at 0x1b7bb01eea0 maxsize=0 tasks=1>
+
+    async def get(self):
+        """Remove and return an item from the queue.
+    
+        If queue is empty, wait until an item is available.
+    
+        Raises QueueShutDown if the queue has been shut down and is empty,
+        or if the queue has been shut down immediately.
+        """
+        while self.empty():
+            if self._is_shutdown and self.empty():
+                raise QueueShutDown
+            getter = self._get_loop().create_future()
+            self._getters.append(getter)
+            try:
+>               await getter
+E               asyncio.exceptions.CancelledError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\queues.py:186: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+    def test_failing_pong_send_closes_the_socket_and_reconnects_exactly_once():
+        async def body():
+            client = make_client()
+            fake = FakeWS(send_error=RuntimeError("send failed"))
+            reader, calls = await _start_reader(client, fake)
+    
+            fake.push({"action": "ping"})
+            await asyncio.wait_for(reader, timeout=5)
+    
+            assert fake.sent == []
+            assert fake.closed
+            assert calls == [1]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_lifecycle.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_lifecycle.py:69: in body
+    await asyncio.wait_for(reader, timeout=5)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:506: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x000001B7BB6CB940>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is not None:
+                # Since there are no new cancel requests, we're
+                # handling this.
+                if issubclass(exc_type, exceptions.CancelledError):
+>                   raise TimeoutError from exc_val
+E                   TimeoutError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\timeouts.py:117: TimeoutError
+------------------------------ Captured log call ------------------------------
+ERROR    vnbroker.connector.dnse.websocket:websocket.py:456 Error handling DNSE WebSocket message: send failed
+____ test_connection_expired_closes_the_socket_and_reconnects_exactly_once ____
+
+fut = <Task cancelled name='Task-36' coro=<DNSEWebSocketClient._reader_loop() done, defined at D:\Mujoco Projects\wt\vnbroker-harden-0120\vnbroker\connector\dnse\websocket.py:437>>
+timeout = 5
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        If the task suppresses the cancellation and returns a value instead,
+        that value is returned.
+    
+        This function is a coroutine.
+        """
+        # The special case for timeout <= 0 is for the following case:
+        #
+        # async def test_waitfor():
+        #     func_started = False
+        #
+        #     async def func():
+        #         nonlocal func_started
+        #         func_started = True
+        #
+        #     try:
+        #         await asyncio.wait_for(func(), 0)
+        #     except asyncio.TimeoutError:
+        #         assert not func_started
+        #     else:
+        #         assert False
+        #
+        # asyncio.run(test_waitfor())
+    
+    
+        if timeout is not None and timeout <= 0:
+            fut = ensure_future(fut)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise TimeoutError from exc
+    
+        async with timeouts.timeout(timeout):
+>           return await fut
+                   ^^^^^^^^^
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\websocket.py:440: in _reader_loop
+    raw = await self._ws.recv()
+          ^^^^^^^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\ws_fakes.py:55: in recv
+    item = await self.queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Queue at 0x1b7bb077d10 maxsize=0 tasks=1>
+
+    async def get(self):
+        """Remove and return an item from the queue.
+    
+        If queue is empty, wait until an item is available.
+    
+        Raises QueueShutDown if the queue has been shut down and is empty,
+        or if the queue has been shut down immediately.
+        """
+        while self.empty():
+            if self._is_shutdown and self.empty():
+                raise QueueShutDown
+            getter = self._get_loop().create_future()
+            self._getters.append(getter)
+            try:
+>               await getter
+E               asyncio.exceptions.CancelledError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\queues.py:186: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+    def test_connection_expired_closes_the_socket_and_reconnects_exactly_once():
+        async def body():
+            client = make_client()
+            fake = FakeWS()
+            reader, calls = await _start_reader(client, fake)
+    
+            fake.push(
+                {
+                    "action": "connection_expired",
+                    "code": "MAX_DURATION_EXCEEDED",
+                    "message": "Connection expired after 8 hours.",
+                }
+            )
+            await asyncio.wait_for(reader, timeout=5)
+    
+            assert fake.closed, "the 8h-expired socket must be closed by the client"
+            assert calls == [1], "reconnect must happen once, via the reader loop"
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_lifecycle.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\unit\connector\dnse\test_ws_lifecycle.py:115: in body
+    await asyncio.wait_for(reader, timeout=5)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\tasks.py:506: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x000001B7BB4F8980>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is not None:
+                # Since there are no new cancel requests, we're
+                # handling this.
+                if issubclass(exc_type, exceptions.CancelledError):
+>                   raise TimeoutError from exc_val
+E                   TimeoutError
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\timeouts.py:117: TimeoutError
+___________ test_second_connect_cancels_the_first_background_tasks ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7B9F2AC90>
+
+    def test_second_connect_cancels_the_first_background_tasks(monkeypatch):
+        async def body():
+            client = make_client()
+            fakes = [HandshakeFakeWS(), HandshakeFakeWS()]
+    
+            async def fake_connect(url, **kwargs):
+                return fakes.pop(0)
+    
+            monkeypatch.setattr(websockets, "connect", fake_connect)
+    
+            await client.connect()
+            first_reader, first_heartbeat = client._reader_task, client._heartbeat_task
+            assert first_reader is not None and first_heartbeat is not None
+    
+            await client.connect()
+    
+            assert first_reader.done() and first_reader.cancelled()
+            assert first_heartbeat.done() and first_heartbeat.cancelled()
+            assert client._reader_task is not first_reader
+            assert client._heartbeat_task is not first_heartbeat
+            assert not client._reader_task.done()
+            assert not client._heartbeat_task.done()
+    
+            await client.disconnect()
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_lifecycle.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+        client = make_client()
+        fakes = [HandshakeFakeWS(), HandshakeFakeWS()]
+    
+        async def fake_connect(url, **kwargs):
+            return fakes.pop(0)
+    
+        monkeypatch.setattr(websockets, "connect", fake_connect)
+    
+        await client.connect()
+        first_reader, first_heartbeat = client._reader_task, client._heartbeat_task
+        assert first_reader is not None and first_heartbeat is not None
+    
+        await client.connect()
+    
+>       assert first_reader.done() and first_reader.cancelled()
+E       AssertionError: assert (False)
+E        +  where False = <built-in method done of _asyncio.Task object at 0x000001B7BB1A2990>()
+E        +    where <built-in method done of _asyncio.Task object at 0x000001B7BB1A2990> = <Task pending name='Task-40' coro=<DNSEWebSocketClient._reader_loop() running at D:\Mujoco Projects\wt\vnbroker-harden-0120\vnbroker\connector\dnse\websocket.py:437>>.done
+
+tests\unit\connector\dnse\test_ws_lifecycle.py:140: AssertionError
+________ test_a_blocked_handler_does_not_block_pong_or_the_next_frame _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7BB1A2E60>
+
+    def test_a_blocked_handler_does_not_block_pong_or_the_next_frame(monkeypatch):
+        async def body():
+            client = make_client()
+            fake = HandshakeFakeWS()
+    
+            async def fake_connect(url, **kwargs):
+                return fake
+    
+            monkeypatch.setattr(websockets, "connect", fake_connect)
+    
+            release = asyncio.Event()
+            started = asyncio.Event()
+            seen = []
+    
+            async def handler(channel, data):
+                seen.append(data["seq"])
+                if data["seq"] == 1:
+                    started.set()
+                    await release.wait()
+    
+            client.set_message_handler(handler)
+            await client.connect()
+    
+            fake.push({"T": 4, "seq": 1})
+            await asyncio.wait_for(started.wait(), timeout=5)
+            fake.push({"action": "ping", "timestamp": 9})
+            fake.push({"T": 4, "seq": 2})
+    
+            for _ in range(500):
+                if {"action": "pong", "timestamp": 9} in fake.sent:
+                    break
+                await asyncio.sleep(0.01)
+            assert {"action": "pong", "timestamp": 9} in fake.sent, (
+                "the ping was not answered while the handler was blocked"
+            )
+    
+            release.set()
+            await asyncio.wait_for(client._dispatcher.join(), timeout=5)
+            assert seen == [1, 2], "frames must reach the handler in FIFO order"
+    
+            await client.disconnect()
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+        client = make_client()
+        fake = HandshakeFakeWS()
+    
+        async def fake_connect(url, **kwargs):
+            return fake
+    
+        monkeypatch.setattr(websockets, "connect", fake_connect)
+    
+        release = asyncio.Event()
+        started = asyncio.Event()
+        seen = []
+    
+        async def handler(channel, data):
+            seen.append(data["seq"])
+            if data["seq"] == 1:
+                started.set()
+                await release.wait()
+    
+>       client.set_message_handler(handler)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DNSEWebSocketClient' object has no attribute 'set_message_handler'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:47: AttributeError
+________________________ test_fifo_order_is_preserved _________________________
+
+    def test_fifo_order_is_preserved():
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            seen = []
+    
+            async def handler(channel, data):
+                await asyncio.sleep(0)
+                seen.append(data["seq"])
+    
+            dispatcher = MessageDispatcher(lambda: handler)
+            dispatcher.start()
+            try:
+                for seq in range(5):
+                    assert dispatcher.submit("4", {"seq": seq}) is True
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+            finally:
+                await dispatcher.stop()
+            assert seen == [0, 1, 2, 3, 4]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:75: ModuleNotFoundError
+____________ test_full_queue_drops_and_counts_instead_of_blocking _____________
+
+    def test_full_queue_drops_and_counts_instead_of_blocking():
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            release = asyncio.Event()
+            started = asyncio.Event()
+    
+            async def handler(channel, data):
+                started.set()
+                await release.wait()
+    
+            dispatcher = MessageDispatcher(lambda: handler, maxsize=1)
+            dispatcher.start()
+            try:
+                assert dispatcher.submit("4", {"seq": 1}) is True
+                await asyncio.wait_for(started.wait(), timeout=5)
+                assert dispatcher.submit("4", {"seq": 2}) is True
+                assert dispatcher.submit("4", {"seq": 3}) is False
+                assert dispatcher.dropped == 1
+                release.set()
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+            finally:
+                await dispatcher.stop()
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:98: ModuleNotFoundError
+______________ test_handler_exception_does_not_kill_the_consumer ______________
+
+    def test_handler_exception_does_not_kill_the_consumer():
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            seen = []
+    
+            def handler(channel, data):
+                if data["seq"] == 1:
+                    raise RuntimeError("boom")
+                seen.append(data["seq"])
+    
+            dispatcher = MessageDispatcher(lambda: handler)
+            dispatcher.start()
+            try:
+                dispatcher.submit("4", {"seq": 1})
+                dispatcher.submit("4", {"seq": 2})
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+            finally:
+                await dispatcher.stop()
+            assert seen == [2]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:125: ModuleNotFoundError
+______________ test_sync_handler_is_called_without_being_awaited ______________
+
+    def test_sync_handler_is_called_without_being_awaited():
+        """B4 constraint 1: sync handlers run directly, only coroutines are awaited."""
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            seen = []
+    
+            def sync_handler(channel, data):
+                seen.append(("sync", channel))
+    
+            dispatcher = MessageDispatcher(lambda: sync_handler)
+            dispatcher.start()
+            try:
+                dispatcher.submit("4", {"seq": 1})
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+            finally:
+                await dispatcher.stop()
+            assert seen == [("sync", "4")]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:150: ModuleNotFoundError
+__________________ test_the_handler_is_read_at_consume_time ___________________
+
+    def test_the_handler_is_read_at_consume_time():
+        """Legacy ``setattr(client, "_message_handler", ...)`` must still win."""
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            box = {"handler": None}
+            seen = []
+    
+            def late_handler(channel, data):
+                seen.append(channel)
+    
+            dispatcher = MessageDispatcher(lambda: box["handler"])
+            dispatcher.start()
+            try:
+                dispatcher.submit("4", {"seq": 1})
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+                assert seen == [], "a frame with no handler must be dropped"
+    
+                box["handler"] = late_handler
+                dispatcher.submit("4", {"seq": 2})
+                await asyncio.wait_for(dispatcher.join(), timeout=5)
+            finally:
+                await dispatcher.stop()
+            assert seen == ["4"]
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:172: ModuleNotFoundError
+_____________________ test_start_and_stop_are_idempotent ______________________
+
+    def test_start_and_stop_are_idempotent():
+        async def body():
+            from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+    
+            dispatcher = MessageDispatcher(lambda: None)
+            dispatcher.start()
+            dispatcher.start()
+            await dispatcher.stop()
+            await dispatcher.stop()
+    
+>       asyncio.run(body())
+
+tests\unit\connector\dnse\test_ws_dispatch.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def body():
+>       from vnbroker.connector.dnse.ws_dispatch import MessageDispatcher
+E       ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+
+tests\unit\connector\dnse\test_ws_dispatch.py:199: ModuleNotFoundError
+_____________ test_from_env_reads_the_three_documented_variables ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7B9E977E0>
+
+    def test_from_env_reads_the_three_documented_variables(monkeypatch):
+        monkeypatch.setenv("DNSE_API_KEY", "env-key")
+        monkeypatch.setenv("DNSE_API_SECRET", "env-secret")
+        monkeypatch.setenv("DNSE_BASE_URL", "https://example.test/")
+>       config = DNSEConfig.from_env()
+                 ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:14: AttributeError
+_______________ test_from_env_without_base_url_uses_the_default _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7BB1CB3F0>
+
+    def test_from_env_without_base_url_uses_the_default(monkeypatch):
+        monkeypatch.setenv("DNSE_API_KEY", "env-key")
+        monkeypatch.setenv("DNSE_API_SECRET", "env-secret")
+        monkeypatch.delenv("DNSE_BASE_URL", raising=False)
+>       config = DNSEConfig.from_env()
+                 ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:24: AttributeError
+__________________ test_from_env_names_the_missing_variable ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7BB1C9CC0>
+
+    def test_from_env_names_the_missing_variable(monkeypatch):
+        monkeypatch.delenv("DNSE_API_KEY", raising=False)
+        monkeypatch.setenv("DNSE_API_SECRET", "env-secret")
+        with pytest.raises(ValueError, match="DNSE_API_KEY"):
+>           DNSEConfig.from_env()
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:32: AttributeError
+_____________________ test_from_env_rejects_blank_values ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7BB1CA820>
+
+    def test_from_env_rejects_blank_values(monkeypatch):
+        monkeypatch.setenv("DNSE_API_KEY", "   ")
+        monkeypatch.setenv("DNSE_API_SECRET", "env-secret")
+        with pytest.raises(ValueError, match="DNSE_API_KEY"):
+>           DNSEConfig.from_env()
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:44: AttributeError
+____________________ test_config_documents_its_attributes _____________________
+
+    def test_config_documents_its_attributes():
+        doc = DNSEConfig.__doc__ or ""
+>       assert "Attributes:" in doc
+E       assert 'Attributes:' in "DNSEConfig(api_key: 'str', api_secret: 'str', base_url: 'str' = 'https://openapi.dnse.com.vn', api_version: 'str' = '2026-07-23', algorithm: 'str' = 'hmac-sha256', hmac_nonce_enabled: 'bool' = True, timeout_seconds: 'float' = 30.0, show_log: 'bool' = False)"
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:49: AssertionError
+_____________ test_wire_name_examples_are_documented_on_subscribe _____________
+
+    def test_wire_name_examples_are_documented_on_subscribe():
+        doc = DNSEWebSocketClient.subscribe.__doc__ or ""
+        for example in ("tick.G1.json", "top_price.G1.json", "ohlc.1.json"):
+>           assert example in doc, f"subscribe() docstring is missing the example {example}"
+E           AssertionError: subscribe() docstring is missing the example tick.G1.json
+E           assert 'tick.G1.json' in 'Subscribe to market-data channels.\n\nRequires a successful ``auth`` first - the server rejects subscriptions\nmade before ``auth_success``.\n\nArgs:\n    channels: aliases (``"quote"``, ``"trade"``, ...) or full wire names.\n        A **list of strings**; a mapping or a bare string is rejected\n        rather than silently subscribing to nothing.\n    symbols: symbols; upper-cased automatically.\n    board_id: board segment, e.g. ``G1`` for HOSE.\n    resolution: candle resolution for ``ohlc``/``ohlc_closed``.\n    market_index: index name for the market-index channels.\n    product_group_id: product group for the ``session`` channel.\n\nExample:\n    >>> await ws.subscribe(["quote", "trade"], ["ACB", "VNM"])\n\nFor ``encoding="msgpack"`` install the extra first \u2014\n``pip install "vnbroker[msgpack]"`` \u2014 otherwise ``connect()`` raises\nrather than silently decoding as JSON.\n'
+
+tests\unit\connector\dnse\test_dnse_config_helper.py:63: AssertionError
+_____________________ test_two_requests_reuse_one_session _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B7BB1CAEB0>
+
+    def test_two_requests_reuse_one_session(monkeypatch):
+        _forbid_network(monkeypatch)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        session = FakeSession()
+        http._session = session
+    
+>       http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...t41236cjk%3D",nonce="842589c4427f48e991c50cb031179702"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+________ test_the_session_is_created_once_and_mounts_a_pooled_adapter _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A367BD0>
+
+    def test_the_session_is_created_once_and_mounts_a_pooled_adapter(monkeypatch):
+        created = []
+    
+        def session_factory():
+            session = FakeSession()
+            created.append(session)
+            return session
+    
+        _forbid_network(monkeypatch, session=session_factory)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+    
+>       http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...bdUN1W1Z4%3D",nonce="17a4e27baa6f4720b8ad0b136cf2a41f"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+___________ test_get_session_supports_instances_built_with___new__ ____________
+
+    def test_get_session_supports_instances_built_with___new__():
+        """R8: test_write_gate_layer builds DNSEHttpClient via __new__."""
+        http = DNSEHttpClient.__new__(DNSEHttpClient)
+        http._config = DNSEConfig(api_key="k", api_secret="s")
+        http._write_enabled = False
+>       assert http.last_rate_limit == {}
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'DNSEHttpClient' object has no attribute 'last_rate_limit'
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:111: AttributeError
+_______________ test_close_closes_the_session_and_is_idempotent _______________
+
+    def test_close_closes_the_session_and_is_idempotent():
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        http._session = FakeSession()
+        session = http._session
+>       http.close()
+        ^^^^^^^^^^
+E       AttributeError: 'DNSEHttpClient' object has no attribute 'close'
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:121: AttributeError
+________________ test_last_rate_limit_reads_the_three_headers _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A3784B0>
+
+    def test_last_rate_limit_reads_the_three_headers(monkeypatch):
+        _forbid_network(monkeypatch)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        http._session = FakeSession(
+            FakeResponse(
+                headers={
+                    "X-RateLimit-Limit": "300",
+                    "X-RateLimit-Remaining": "299",
+                    "X-RateLimit-Reset": "1760000000",
+                }
+            )
+        )
+>       http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...N%2F2iGuo%3D",nonce="cfd7fa04a95247509064c9b032356d83"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+_____________________ test_last_rate_limit_returns_a_copy _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A378360>
+
+    def test_last_rate_limit_returns_a_copy(monkeypatch):
+        _forbid_network(monkeypatch)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        http._session = FakeSession(FakeResponse(headers={"X-RateLimit-Limit": "300"}))
+>       http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...2Ffmynqtw%3D",nonce="53f02bea3a994bd4a222378307eca7e4"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+___________ test_missing_headers_leave_keys_absent_without_keyerror ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A378600>
+
+    def test_missing_headers_leave_keys_absent_without_keyerror(monkeypatch):
+        _forbid_network(monkeypatch)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        http._session = FakeSession(FakeResponse(headers={"X-RateLimit-Limit": "300"}))
+>       http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...BOdmzWmec%3D",nonce="f31936f12e464866ab3c42aa571cab17"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+____________ test_error_response_still_updates_the_rate_limit_map _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A3790F0>
+
+    def test_error_response_still_updates_the_rate_limit_map(monkeypatch):
+        _forbid_network(monkeypatch)
+        http = DNSEHttpClient(DNSEConfig(api_key="k", api_secret="s"))
+        http._session = FakeSession(
+            FakeResponse(
+                status_code=429,
+                payload={"message": "slow down"},
+                headers={"X-RateLimit-Remaining": "0"},
+                text='{"message": "slow down"}',
+            )
+        )
+        with pytest.raises(DNSERateLimitError):
+>           http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...brIrpmwPY%3D",nonce="3ca9405d0a14487a9351240a95ba495c"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+__________________ test_dnse_client_exposes_last_rate_limit ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A379550>
+
+    def test_dnse_client_exposes_last_rate_limit(monkeypatch):
+        _forbid_network(monkeypatch)
+        client = DNSEClient(api_key="k", api_secret="s")
+        client._http._session = FakeSession(
+            FakeResponse(headers={"X-RateLimit-Limit": "300"})
+        )
+>       client._http.request("GET", "/market/quotes")
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+vnbroker\connector\dnse\core\http_client.py:146: in request
+    response = requests.request(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ()
+kwargs = {'method': 'GET', 'url': 'https://openapi.dnse.com.vn/market/quotes', 'headers': {'X-Aux-Date': 'Sat, 19 Dec 2026 09:5...2F58gyXic%3D",nonce="b3c99dc67b6e4be5843c1c0fe5d4a9de"', 'x-api-key': 'k', 'version': '2026-07-23'}, 'data': None, ...}
+
+    def forbidden(*args, **kwargs):
+>       raise AssertionError("unit test attempted a real HTTP request")
+E       AssertionError: unit test attempted a real HTTP request
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:28: AssertionError
+_______________ test_dnse_client_close_closes_the_http_session ________________
+
+    def test_dnse_client_close_closes_the_http_session():
+        client = DNSEClient(api_key="k", api_secret="s")
+        client._http._session = FakeSession()
+        session = client._http._session
+>       client.close()
+        ^^^^^^^^^^^^
+E       AttributeError: 'DNSEClient' object has no attribute 'close'
+
+tests\unit\connector\dnse\test_http_client_session_rate_limit.py:196: AttributeError
+_____________ test_async_request_passes_rpm_as_tokens_per_second ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B79A378C20>
+
+    def test_async_request_passes_rpm_as_tokens_per_second(monkeypatch):
+        from vnbroker.core.utils import async_client
+    
+        captured = {}
+    
+        class DummyLimiter:
+            async def __aenter__(self):
+                return self
+    
+            async def __aexit__(self, exc_type, exc, tb):
+                return False
+    
+        def fake_get_provider_limiter(provider, rate, capacity=None):
+            captured["provider"] = provider
+            captured["rate"] = rate
+            return DummyLimiter()
+    
+        async def fake_send_with_retry(**kwargs):
+            return {"ok": True}
+    
+        async def fake_get_client(proxy_url=None):
+            return object()
+    
+        monkeypatch.setattr(async_client, "get_provider_limiter", fake_get_provider_limiter)
+        monkeypatch.setattr(async_client, "_send_with_retry", fake_send_with_retry)
+        monkeypatch.setattr(async_client.async_client_mgr, "get_client", fake_get_client)
+    
+        result = asyncio.run(
+            async_client.async_send_request(
+                "https://example.com/market/quotes", {"accept": "application/json"}
+            )
+        )
+    
+        assert result == {"ok": True}
+        assert captured["provider"] == "example.com"
+>       assert captured["rate"] == Config.RATE_LIMIT_RPM / 60.0
+E       assert 300 == (300 / 60.0)
+E        +  where 300 = Config.RATE_LIMIT_RPM
+
+tests\unit\core\test_async_limiter_units.py:52: AssertionError
+_____ TestDNSECompanyMethods.test_method_raises_not_implemented[overview] _____
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9F3A5D0>
+method = 'overview'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+___ TestDNSECompanyMethods.test_method_raises_not_implemented[shareholders] ___
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9F3A710>
+method = 'shareholders'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.shareholders() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.shareholders() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_____ TestDNSECompanyMethods.test_method_raises_not_implemented[officers] _____
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB01CE90>
+method = 'officers'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.officers() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.officers() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+___ TestDNSECompanyMethods.test_method_raises_not_implemented[subsidiaries] ___
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB01CFC0>
+method = 'subsidiaries'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.subsidiaries() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.subsidiaries() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+____ TestDNSECompanyMethods.test_method_raises_not_implemented[affiliate] _____
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB074050>
+method = 'affiliate'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.affiliate() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.affiliate() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_______ TestDNSECompanyMethods.test_method_raises_not_implemented[news] _______
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB070160>
+method = 'news'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.news() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.news() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+______ TestDNSECompanyMethods.test_method_raises_not_implemented[events] ______
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB070490>
+method = 'events'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.events() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.events() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+__ TestDNSECompanyMethods.test_method_raises_not_implemented[trading_stats] ___
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9EB5350>
+method = 'trading_stats'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.trading_stats() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.trading_stats() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+__ TestDNSECompanyMethods.test_method_raises_not_implemented[ratio_summary] ___
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB021C50>
+method = 'ratio_summary'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_raises_not_implemented(self, method):
+        company = _make_company()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:78: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.ratio_summary() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.ratio_summary() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[overview] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9E226C0>
+method = 'overview'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: overview() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[shareholders] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9E22990>
+method = 'shareholders'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: shareholders() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.shareholders() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.shareholders() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[officers] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB0426D0>
+method = 'officers'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: officers() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.officers() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.officers() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[subsidiaries] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB042890>
+method = 'subsidiaries'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: subsidiaries() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.subsidiaries() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.subsidiaries() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[affiliate] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB035A50>
+method = 'affiliate'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: affiliate() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.affiliate() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.affiliate() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[news] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9F2A5D0>
+method = 'news'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: news() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.news() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.news() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[events] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7B9F2A750>
+method = 'events'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: events() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.events() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.events() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[trading_stats] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB0292E0>
+method = 'trading_stats'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: trading_stats() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.trading_stats() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.trading_stats() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+_ TestDNSECompanyMethods.test_method_never_returns_a_silent_empty_dataframe[ratio_summary] _
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB029440>
+method = 'ratio_summary'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        company = _make_company()
+        try:
+            result = getattr(company, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: ratio_summary() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_company.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.ratio_summary() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.ratio_summary() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+____________ TestDNSECompanyMethods.test_all_methods_accept_kwargs ____________
+
+self = <explorer.dnse.test_company.TestDNSECompanyMethods object at 0x000001B7BB04FD90>
+
+    def test_all_methods_accept_kwargs(self):
+        """Kwargs must not turn the honest error into a TypeError."""
+        company = _make_company()
+        for method, kwargs in [
+            ("overview", {"extra_param": "test"}),
+            ("shareholders", {"filter_by": "major"}),
+            ("officers", {"filter_by": "working"}),
+            ("subsidiaries", {"filter_by": "all"}),
+            ("affiliate", {"some_param": 123}),
+            ("news", {"page": 1, "size": 10}),
+            ("events", {"event_codes": "DIV", "from_date": "2024-01-01"}),
+            ("trading_stats", {"period": "1M"}),
+            ("ratio_summary", {"period": "quarter"}),
+        ]:
+>           with pytest.raises(NotImplementedError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_company.py:110: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - INFO - DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.company - WARNING - DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.company:company.py:178 DNSECompany initialized for VNM (fallback mode - DNSE OpenAPI does not support company endpoints)
+WARNING  vnbroker.explorer.dnse.company:company.py:190 DNSECompany.overview() called for VNM - DNSE OpenAPI does not support company endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for company data.
+__ TestDNSEFinanceMethods.test_method_raises_not_implemented[balance_sheet] ___
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7B9F3B250>
+method = 'balance_sheet'
+
+    @pytest.mark.parametrize("method", DATA_METHODS + ["financial_ratios"])
+    def test_method_raises_not_implemented(self, method):
+        finance = _make_finance()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:79: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_raises_not_implemented[income_statement] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7B9F3B390>
+method = 'income_statement'
+
+    @pytest.mark.parametrize("method", DATA_METHODS + ["financial_ratios"])
+    def test_method_raises_not_implemented(self, method):
+        finance = _make_finance()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:79: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.income_statement() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.income_statement() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+____ TestDNSEFinanceMethods.test_method_raises_not_implemented[cash_flow] _____
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB01D480>
+method = 'cash_flow'
+
+    @pytest.mark.parametrize("method", DATA_METHODS + ["financial_ratios"])
+    def test_method_raises_not_implemented(self, method):
+        finance = _make_finance()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:79: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.cash_flow() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.cash_flow() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+______ TestDNSEFinanceMethods.test_method_raises_not_implemented[ratio] _______
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB01D5B0>
+method = 'ratio'
+
+    @pytest.mark.parametrize("method", DATA_METHODS + ["financial_ratios"])
+    def test_method_raises_not_implemented(self, method):
+        finance = _make_finance()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:79: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_raises_not_implemented[financial_ratios] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB076D50>
+method = 'financial_ratios'
+
+    @pytest.mark.parametrize("method", DATA_METHODS + ["financial_ratios"])
+    def test_method_raises_not_implemented(self, method):
+        finance = _make_finance()
+>       with pytest.raises(NotImplementedError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:79: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_never_returns_a_silent_empty_dataframe[balance_sheet] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB0707C0>
+method = 'balance_sheet'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        finance = _make_finance()
+        try:
+            result = getattr(finance, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: balance_sheet() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_finance.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_never_returns_a_silent_empty_dataframe[income_statement] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB0709E0>
+method = 'income_statement'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        finance = _make_finance()
+        try:
+            result = getattr(finance, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: income_statement() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_finance.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.income_statement() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.income_statement() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_never_returns_a_silent_empty_dataframe[cash_flow] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB022050>
+method = 'cash_flow'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        finance = _make_finance()
+        try:
+            result = getattr(finance, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: cash_flow() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_finance.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.cash_flow() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.cash_flow() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+_ TestDNSEFinanceMethods.test_method_never_returns_a_silent_empty_dataframe[ratio] _
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7BB021F50>
+method = 'ratio'
+
+    @pytest.mark.parametrize("method", DATA_METHODS)
+    def test_method_never_returns_a_silent_empty_dataframe(self, method):
+        finance = _make_finance()
+        try:
+            result = getattr(finance, method)()
+        except NotImplementedError:
+            return
+>       raise AssertionError(
+            f"{method}() returned {type(result).__name__} instead of raising"
+        )
+E       AssertionError: ratio() returned DataFrame instead of raising
+
+tests\unit\explorer\dnse\test_finance.py:92: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:38 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.ratio() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+____________ TestDNSEFinanceMethods.test_all_methods_accept_kwargs ____________
+
+self = <explorer.dnse.test_finance.TestDNSEFinanceMethods object at 0x000001B7B9F2EF30>
+
+    def test_all_methods_accept_kwargs(self):
+        """Kwargs must not turn the honest error into a TypeError."""
+        finance = _make_finance()
+        for method, kwargs in [
+            ("balance_sheet", {"period": "year", "lang": "vi", "dropna": False, "display_mode": "all"}),
+            ("income_statement", {"period": "quarter", "lang": "en", "dropna": True}),
+            ("cash_flow", {"period": "year", "display_mode": "vi"}),
+            ("ratio", {"period": "quarter", "lang": "en", "dropna": False}),
+        ]:
+>           with pytest.raises(NotImplementedError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE NotImplementedError
+
+tests\unit\explorer\dnse\test_finance.py:105: Failed
+---------------------------- Captured stderr call -----------------------------
+2026-12-19 16:58:39 - vnbroker.explorer.dnse.finance - INFO - DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+2026-12-19 16:58:39 - vnbroker.explorer.dnse.finance - WARNING - DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+------------------------------ Captured log call ------------------------------
+INFO     vnbroker.explorer.dnse.finance:finance.py:101 DNSEFinance initialized for VNM (fallback mode - DNSE OpenAPI does not support financial endpoints)
+WARNING  vnbroker.explorer.dnse.finance:finance.py:113 DNSEFinance.balance_sheet() called for VNM - DNSE OpenAPI does not support financial endpoints. Returning empty DataFrame. Use VCI, KBS, or TCBS for financial data.
+=========================== short test summary info ===========================
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_on_message_is_a_keyword_only_constructor_parameter - KeyError: 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_on_message_receives_data_frames - TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_set_message_handler_replaces_the_callback - TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_set_message_handler_none_removes_the_callback - TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_async_handler_is_awaited - TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_public_handler.py::test_frames_without_a_T_field_are_still_dropped - TypeError: DNSEWebSocketClient.__init__() got an unexpected keyword argument 'on_message'
+FAILED tests/unit/connector/dnse/test_ws_lifecycle.py::test_slow_pong_closes_the_socket_and_reconnects_exactly_once - TimeoutError
+FAILED tests/unit/connector/dnse/test_ws_lifecycle.py::test_failing_pong_send_closes_the_socket_and_reconnects_exactly_once - TimeoutError
+FAILED tests/unit/connector/dnse/test_ws_lifecycle.py::test_connection_expired_closes_the_socket_and_reconnects_exactly_once - TimeoutError
+FAILED tests/unit/connector/dnse/test_ws_lifecycle.py::test_second_connect_cancels_the_first_background_tasks - AssertionError: assert (False)
+ +  where False = <built-in method done of _asyncio.Task object at 0x000001B7BB1A2990>()
+ +    where <built-in method done of _asyncio.Task object at 0x000001B7BB1A2990> = <Task pending name='Task-40' coro=<DNSEWebSocketClient._reader_loop() running at D:\Mujoco Projects\wt\vnbroker-harden-0120\vnbroker\connector\dnse\websocket.py:437>>.done
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_a_blocked_handler_does_not_block_pong_or_the_next_frame - AttributeError: 'DNSEWebSocketClient' object has no attribute 'set_message_handler'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_fifo_order_is_preserved - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_full_queue_drops_and_counts_instead_of_blocking - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_handler_exception_does_not_kill_the_consumer - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_sync_handler_is_called_without_being_awaited - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_the_handler_is_read_at_consume_time - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_ws_dispatch.py::test_start_and_stop_are_idempotent - ModuleNotFoundError: No module named 'vnbroker.connector.dnse.ws_dispatch'
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_reads_the_three_documented_variables - AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_without_base_url_uses_the_default - AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_names_the_missing_variable - AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_from_env_rejects_blank_values - AttributeError: type object 'DNSEConfig' has no attribute 'from_env'
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_config_documents_its_attributes - assert 'Attributes:' in "DNSEConfig(api_key: 'str', api_secret: 'str', base_url: 'str' = 'https://openapi.dnse.com.vn', api_version: 'str' = '2026-07-23', algorithm: 'str' = 'hmac-sha256', hmac_nonce_enabled: 'bool' = True, timeout_seconds: 'float' = 30.0, show_log: 'bool' = False)"
+FAILED tests/unit/connector/dnse/test_dnse_config_helper.py::test_wire_name_examples_are_documented_on_subscribe - AssertionError: subscribe() docstring is missing the example tick.G1.json
+assert 'tick.G1.json' in 'Subscribe to market-data channels.\n\nRequires a successful ``auth`` first - the server rejects subscriptions\nmade before ``auth_success``.\n\nArgs:\n    channels: aliases (``"quote"``, ``"trade"``, ...) or full wire names.\n        A **list of strings**; a mapping or a bare string is rejected\n        rather than silently subscribing to nothing.\n    symbols: symbols; upper-cased automatically.\n    board_id: board segment, e.g. ``G1`` for HOSE.\n    resolution: candle resolution for ``ohlc``/``ohlc_closed``.\n    market_index: index name for the market-index channels.\n    product_group_id: product group for the ``session`` channel.\n\nExample:\n    >>> await ws.subscribe(["quote", "trade"], ["ACB", "VNM"])\n\nFor ``encoding="msgpack"`` install the extra first \u2014\n``pip install "vnbroker[msgpack]"`` \u2014 otherwise ``connect()`` raises\nrather than silently decoding as JSON.\n'
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_two_requests_reuse_one_session - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_the_session_is_created_once_and_mounts_a_pooled_adapter - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_get_session_supports_instances_built_with___new__ - AttributeError: 'DNSEHttpClient' object has no attribute 'last_rate_limit'
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_close_closes_the_session_and_is_idempotent - AttributeError: 'DNSEHttpClient' object has no attribute 'close'
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_last_rate_limit_reads_the_three_headers - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_last_rate_limit_returns_a_copy - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_missing_headers_leave_keys_absent_without_keyerror - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_error_response_still_updates_the_rate_limit_map - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_dnse_client_exposes_last_rate_limit - AssertionError: unit test attempted a real HTTP request
+FAILED tests/unit/connector/dnse/test_http_client_session_rate_limit.py::test_dnse_client_close_closes_the_http_session - AttributeError: 'DNSEClient' object has no attribute 'close'
+FAILED tests/unit/core/test_async_limiter_units.py::test_async_request_passes_rpm_as_tokens_per_second - assert 300 == (300 / 60.0)
+ +  where 300 = Config.RATE_LIMIT_RPM
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[overview] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[shareholders] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[officers] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[subsidiaries] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[affiliate] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[news] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[events] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[trading_stats] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_raises_not_implemented[ratio_summary] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[overview] - AssertionError: overview() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[shareholders] - AssertionError: shareholders() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[officers] - AssertionError: officers() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[subsidiaries] - AssertionError: subsidiaries() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[affiliate] - AssertionError: affiliate() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[news] - AssertionError: news() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[events] - AssertionError: events() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[trading_stats] - AssertionError: trading_stats() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_method_never_returns_a_silent_empty_dataframe[ratio_summary] - AssertionError: ratio_summary() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_company.py::TestDNSECompanyMethods::test_all_methods_accept_kwargs - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[balance_sheet] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[income_statement] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[cash_flow] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[ratio] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_raises_not_implemented[financial_ratios] - Failed: DID NOT RAISE NotImplementedError
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[balance_sheet] - AssertionError: balance_sheet() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[income_statement] - AssertionError: income_statement() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[cash_flow] - AssertionError: cash_flow() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_method_never_returns_a_silent_empty_dataframe[ratio] - AssertionError: ratio() returned DataFrame instead of raising
+FAILED tests/unit/explorer/dnse/test_finance.py::TestDNSEFinanceMethods::test_all_methods_accept_kwargs - Failed: DID NOT RAISE NotImplementedError
+================= 63 failed, 36 passed, 2 warnings in 25.55s ==================

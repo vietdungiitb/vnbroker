@@ -1,0 +1,3 @@
+﻿FAIL: 2 NEW mypy --strict errors (baseline 1107, now 1107, fixed 2):
+  + vnbroker/connector/dnse/trade.py :: Returning Any from function declared to return "str | None" [no-any-return]
+  + vnbroker/core/utils/user_agent.py :: Argument 1 to "dict" has incompatible type "str | dict[Any, Any]"; expected "SupportsKeysAndGetItem[Any, Any]" [arg-type]
