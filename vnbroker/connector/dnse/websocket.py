@@ -50,11 +50,13 @@ import hmac
 import json
 import logging
 import time
-from typing import Any, Callable, Dict, List, Mapping, Optional, Set
+from typing import Any, Callable, Dict, List, Optional, Set
 
 import websockets
 
+from . import ws_channels
 from .core.config import DNSEConfig
+from .ws_dispatch import MessageDispatcher
 
 logger = logging.getLogger(__name__)
 
@@ -105,54 +107,18 @@ class DNSEWebSocketClient:
     #: Backoff ceiling for reconnects (doc: 1s -> 2s -> ... -> 60s).
     MAX_BACKOFF_SECONDS = 60.0
 
-    #: Friendly alias -> wire channel prefix. The middle and last segments
-    #: (board id / resolution, encoding) are added by :meth:`_channel_name`.
-    CHANNEL_ALIASES: Dict[str, str] = {
-        "trade": "tick",
-        "quote": "top_price",
-        "trade_extra": "tick_extra",
-        "expected_price": "expected_price",
-        "sec_def": "security_definition",
-        "security_definition": "security_definition",
-        "ohlc": "ohlc",
-        "ohlc_closed": "ohlc_closed",
-"market_index": "market_index",
-"estimated_market_index": "estimated_market_index",
-"market_index_influence": "market_index_influence",
-"foreign_investor": "foreign",
-        "foreign": "foreign",
-        "session": "session",
-    }
-
-    #: Channels whose middle segment is a candle resolution, not a board id.
-    _RESOLUTION_CHANNELS = frozenset({"ohlc", "ohlc_closed"})
-    #: Channels whose middle segment is a market index name.
-    _INDEX_CHANNELS = frozenset({"market_index", "estimated_market_index"})
-    #: Channels shaped `{prefix}.{index}.{resolution}.{enc}` - index first,
-    #: resolution second. SDK `python/dnse/websocket/client.py:356`:
-    #:     f"market_index_influence.{index_name}.{resolution}.json"
-    #: Not the same as `_INDEX_CHANNELS` (2 segments, no resolution) nor
-    #: `_RESOLUTION_CHANNELS` (resolution is the *middle* segment).
-    _INDEX_RESOLUTION_CHANNELS = frozenset({"market_index_influence"})
-
-    #: Kept as a public alias for backwards compatibility with the old,
-    #: incorrect vocabulary.
-    CHANNELS: Dict[str, str] = {
-        "quote": "Real-time quote updates -> top_price.{board}.{enc}",
-        "trade": "Real-time trades -> tick.{board}.{enc}",
-        "trade_extra": "Extended trade data -> tick_extra.{board}.{enc}",
-        "ohlc": "Intraday OHLC -> ohlc.{resolution}.{enc}",
-        "ohlc_closed": "Closed candles -> ohlc_closed.{resolution}.{enc}",
-        "expected_price": "Expected price (ATO/ATC) -> expected_price.{board}.{enc}",
-        "foreign_investor": "Foreign investor flow -> foreign.{board}.{enc}",
-        "market_index": "Market index -> market_index.{index}.{enc}",
-        "sec_def": "Security definition -> security_definition.{board}.{enc}",
-    }
+    #: Friendly alias -> wire channel prefix, plus the legacy vocabulary map.
+    #: Both live in :mod:`vnbroker.connector.dnse.ws_channels`; the class
+    #: attributes stay here because callers have always imported them from
+    #: this module.
+    CHANNEL_ALIASES: Dict[str, str] = ws_channels.CHANNEL_ALIASES
+    CHANNELS: Dict[str, str] = ws_channels.CHANNELS
 
     def __init__(
         self,
         config: DNSEConfig,
         *,
+        on_message: Optional[Callable[[str, Dict[str, Any]], Any]] = None,
         encoding: str = "json",
         reconnect: bool = True,
     ) -> None:
@@ -170,6 +136,7 @@ class DNSEWebSocketClient:
         self._authenticated = asyncio.Event()
         self._reader_task: Optional[asyncio.Task[None]] = None
         self._heartbeat_task: Optional[asyncio.Task[None]] = None
+        self._dispatcher: Optional[MessageDispatcher] = None
         self._pongs_sent = 0
         self._pongs_received = 0
 
@@ -180,9 +147,25 @@ class DNSEWebSocketClient:
         self._rate_limit: Dict[str, int] = {}
 
         self._session_id: Optional[str] = None
-        self._message_handler: Optional[Callable[[str, dict], Any]] = None
+        self._message_handler: Optional[Callable[[str, Dict[str, Any]], Any]] = on_message
         self._reconnect_attempts = 0
         self._last_nonce = 0
+
+    def set_message_handler(
+        self, handler: Optional[Callable[[str, Dict[str, Any]], Any]]
+    ) -> None:
+        """Install the callback that receives market-data frames.
+
+        Args:
+            handler: Called as ``handler(channel, data)`` where ``channel`` is
+                the frame's ``T`` value as a string. May be a plain function or
+                a coroutine function (it is awaited when it returns one).
+                ``None`` removes the callback.
+
+        The legacy paths keep working: ``run(handler)`` and assigning
+        ``client._message_handler`` directly both still take effect.
+        """
+        self._message_handler = handler
 
     # ------------------------------------------------------------------
     # URL / encoding
@@ -250,43 +233,20 @@ class DNSEWebSocketClient:
         market_index: Optional[str],
         product_group_id: Optional[str],
     ) -> str:
-        """Turn a friendly alias into the wire name ``{prefix}.{mid}.{encoding}``.
-
-        A name that already looks like a wire name is passed through untouched,
-        so callers who migrated early are not forced through the alias table.
-        """
-        if channel.count(".") == 2:
-            return channel
-
-        prefix = self.CHANNEL_ALIASES.get(channel)
-        if prefix is None:
-            raise ValueError(
-                f"Unknown channel {channel!r}. Supported aliases: "
-                f"{sorted(self.CHANNEL_ALIASES)}, or a full wire name "
-                "like 'tick.G1.json'."
-            )
-
-        if prefix in self._RESOLUTION_CHANNELS:
-            mid = resolution or "1"
-        elif prefix in self._INDEX_RESOLUTION_CHANNELS:
-            # index comes first, resolution second, and board_id is not part
-            # of this channel name at all.
-            mid = f"{market_index or 'VNINDEX'}.{resolution or '1'}"
-        elif prefix in self._INDEX_CHANNELS:
-            mid = market_index or "VNINDEX"
-        elif prefix == "session":
-            mid = f"{product_group_id or 'STO'}.{board_id}"
-        else:
-            mid = board_id
-        return f"{prefix}.{mid}.{self._encoding}"
+        """Thin delegate to :func:`ws_channels.channel_name`."""
+        return ws_channels.channel_name(
+            channel,
+            encoding=self._encoding,
+            board_id=board_id,
+            resolution=resolution,
+            market_index=market_index,
+            product_group_id=product_group_id,
+        )
 
     @staticmethod
     def _normalise_symbols(symbols: Optional[List[str]]) -> List[str]:
-        """Symbols must be uppercase - the provider requires it."""
-        if not symbols:
-            return []
-        return [s.strip().upper() for s in symbols]
-
+        """Thin delegate to :func:`ws_channels.normalise_symbols`."""
+        return ws_channels.normalise_symbols(symbols)
     # ------------------------------------------------------------------
     # Codec
     # ------------------------------------------------------------------
@@ -344,6 +304,15 @@ class DNSEWebSocketClient:
         """
         from vnbroker.broker.security.redaction import Redactor
 
+        # A reconnect runs connect() again from the old reader task: cancel the
+        # old heartbeat/reader first (the caller itself is skipped) so there is
+        # exactly one of each afterwards. A previous dispatcher is stopped for
+        # the same reason - two consumers would reorder frames.
+        await self._cancel_background_tasks()
+        if self._dispatcher is not None:
+            await self._dispatcher.stop()
+            self._dispatcher = None
+
         url = self._build_ws_url()
         logger.info(f"Connecting to DNSE WebSocket: {Redactor.redact_url(url)}")
 
@@ -380,6 +349,8 @@ class DNSEWebSocketClient:
 
         self._running = True
         self._reconnect_attempts = 0
+        self._dispatcher = MessageDispatcher(lambda: self._message_handler)
+        self._dispatcher.start()
         self._reader_task = asyncio.create_task(self._reader_loop())
         self._heartbeat_task = asyncio.create_task(self._heartbeat_loop())
         logger.info("DNSE WebSocket authenticated, stream ready")
@@ -387,22 +358,51 @@ class DNSEWebSocketClient:
     async def disconnect(self) -> None:
         """Close the connection and stop background tasks."""
         self._running = False
-        for task in (self._heartbeat_task, self._reader_task):
-            if task is not None:
-                task.cancel()
-                try:
-                    await task
-                except asyncio.CancelledError:
-                    pass
-                except Exception:
-                    pass
-        self._heartbeat_task = None
-        self._reader_task = None
+        if self._dispatcher is not None:
+            await self._dispatcher.stop()
+            self._dispatcher = None
+        await self._cancel_background_tasks()
         if self._ws is not None:
             await self._ws.close()
             self._ws = None
         self._authenticated.clear()
         logger.info("DNSE WebSocket disconnected")
+
+    async def _cancel_background_tasks(self) -> None:
+        """Cancel and reap the heartbeat/reader tasks.
+
+        Skips the task that is calling (a reconnect runs inside the old reader
+        task and must not cancel itself). Shared by ``connect()`` and
+        ``disconnect()`` so the two cannot drift apart.
+        """
+        current = asyncio.current_task()
+        for attribute in ("_heartbeat_task", "_reader_task"):
+            task = getattr(self, attribute)
+            if task is None or task is current:
+                continue
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+            except Exception:
+                pass
+            setattr(self, attribute, None)
+
+    async def _close_for_reconnect(self) -> None:
+        """Close the socket and let the reader loop drive the reconnect.
+
+        Closing makes the pending ``recv()`` raise ``ConnectionClosed``, which
+        is the single place that calls ``_maybe_reconnect()``. Calling it here
+        as well would reconnect twice.
+        """
+        ws = self._ws
+        if ws is None:
+            return
+        try:
+            await ws.close()
+        except Exception as exc:
+            logger.debug(f"DNSE WebSocket close failed: {exc}")
 
     # ------------------------------------------------------------------
     # Transport
@@ -489,11 +489,24 @@ class DNSEWebSocketClient:
 
         elif action == "ping":
             # Must answer within 60s or the server closes with 1008. Echo the
-            # timestamp so the server can measure round-trip latency.
+            # timestamp so the server can measure round-trip latency. The
+            # deadline is enforced, not just declared: a pong that cannot be
+            # sent in time is as good as no pong, so close and let the reader
+            # loop reconnect instead of waiting for the server's 1008.
             reply: Dict[str, Any] = {"action": "pong"}
             if data.get("timestamp") is not None:
                 reply["timestamp"] = data["timestamp"]
-            await self._send(reply)
+            try:
+                await asyncio.wait_for(
+                    self._send(reply), timeout=self.PONG_DEADLINE_SECONDS
+                )
+            except Exception as exc:
+                logger.error(
+                    "DNSE WebSocket pong failed within "
+                    f"{self.PONG_DEADLINE_SECONDS}s: {exc}"
+                )
+                await self._close_for_reconnect()
+                return
             self._pongs_sent += 1
 
         elif action == "pong":
@@ -506,11 +519,14 @@ class DNSEWebSocketClient:
             logger.info(f"DNSE WebSocket unsubscribed: {data.get('channels')}")
 
         elif action == "connection_expired":
-            # 8-hour limit. Normal, and the server expects a reconnect.
+            # 8-hour limit. Normal, and the server expects a reconnect. Close
+            # the socket so the reader loop's ConnectionClosed branch performs
+            # the reconnect - the only reconnect mechanism.
             logger.info(
                 "DNSE WebSocket session expired after 8h "
                 f"({data.get('code')}); reconnecting"
             )
+            await self._close_for_reconnect()
 
         elif action == "error":
             # The provider uses `message`, not `msg`.
@@ -524,10 +540,19 @@ class DNSEWebSocketClient:
                 )
 
     async def _dispatch_data(self, data: Dict[str, Any]) -> None:
-        """Market data is identified by its `T` field, not by `channel`."""
+        """Market data is identified by its `T` field, not by `channel`.
+
+        While the dispatcher runs, frames are queued so a slow handler cannot
+        block reading (and therefore ponging). Outside the live loop (handshake,
+        direct calls in tests) the old inline semantics are kept.
+        """
         msg_type = data.get("T")
         if msg_type is None:
             logger.debug("Dropping data frame without a 'T' field")
+            return
+        dispatcher = self._dispatcher
+        if dispatcher is not None and dispatcher.running:
+            dispatcher.submit(str(msg_type), data)
             return
         if self._message_handler is None:
             return
@@ -547,16 +572,15 @@ class DNSEWebSocketClient:
         market_index: Optional[str],
         product_group_id: Optional[str],
     ) -> List[str]:
-        return [
-            self._channel_name(
-                ch,
-                board_id=board_id,
-                resolution=resolution,
-                market_index=market_index,
-                product_group_id=product_group_id,
-            )
-            for ch in channels
-        ]
+        """Thin delegate to :func:`ws_channels.wire_names`."""
+        return ws_channels.wire_names(
+            channels,
+            encoding=self._encoding,
+            board_id=board_id,
+            resolution=resolution,
+            market_index=market_index,
+            product_group_id=product_group_id,
+        )
 
     @staticmethod
     def _validate_subscription_args(
@@ -565,60 +589,8 @@ class DNSEWebSocketClient:
         *,
         caller: str,
     ) -> None:
-        """Reject argument shapes that would silently subscribe to nothing.
-
-        Measured against the live provider (2026-10-09): passing
-        `{"quote": ["ACB"]}` as `channels` read the dict keys as channel names,
-        left `symbols` at its default, and put this on the wire:
-
-            {"action":"subscribe","channels":[{"name":"top_price.G1.json","symbols":[]}]}
-
-        The server answered `subscribed` / `active` / `symbols: None`. So the
-        caller believed two symbols were streaming and received a subscription
-        for none — no exception, no warning. A bare string is the same class of
-        slip: `"quote"` iterates to five one-letter channel names.
-
-        Type hints do not help here, because a `dict` satisfies no runtime
-        check against `List[str]` in plain Python.
-        """
-        if isinstance(channels, Mapping):
-            raise TypeError(
-                f"{caller}() takes channels and symbols as two separate "
-                f"arguments, not one mapping. Got {type(channels).__name__} "
-                f"with keys {sorted(channels)!r}.\n"
-                f"Correct call: {caller}({sorted(channels)!r}, "
-                f"{[v for v in channels.values()]!r})\n"
-                f"A mapping here does not raise - it subscribes to zero symbols "
-                f"and the server still reports 'active'."
-            )
-        if isinstance(channels, str) or not isinstance(channels, (list, tuple)):
-            raise TypeError(
-                f"{caller}() expects a list of channel names, got "
-                f"{type(channels).__name__}. Pass a list: {caller}([{channels!r}], "
-                f"[...]) - a bare string would be split into "
-                f"{len(channels) if isinstance(channels, str) else 0} channels."
-            )
-        for channel in channels:
-            if not isinstance(channel, str):
-                raise TypeError(
-                    f"{caller}() channel names must be strings, got "
-                    f"{type(channel).__name__}: {channel!r}"
-                )
-        if symbols is not None and (
-            isinstance(symbols, (str, bytes, Mapping))
-            or not isinstance(symbols, (list, tuple))
-        ):
-            raise TypeError(
-                f"{caller}() expects symbols as a list of strings, got "
-                f"{type(symbols).__name__}. Correct call: "
-                f"{caller}({list(channels)!r}, {list(symbols) if isinstance(symbols, (list, tuple)) else symbols!r})"
-            )
-        for symbol in symbols or ():
-            if not isinstance(symbol, str):
-                raise TypeError(
-                    f"{caller}() symbols must be strings, got "
-                    f"{type(symbol).__name__}: {symbol!r}"
-                )
+        """Thin delegate to :func:`ws_channels.validate_subscription_args`."""
+        ws_channels.validate_subscription_args(channels, symbols, caller=caller)
 
     async def subscribe(
         self,
@@ -634,6 +606,12 @@ class DNSEWebSocketClient:
 
         Requires a successful ``auth`` first - the server rejects subscriptions
         made before ``auth_success``.
+
+        Wire format: each channel goes on the wire as
+        ``{prefix}.{mid}.{encoding}`` (for example ``tick.G1.json``,
+        ``top_price.G1.json``, ``ohlc.1.json``). The **symbol** is not part of
+        the channel name - it travels in the separate ``symbols`` list, so
+        ``tick:G1:VNM`` and ``tick.G1.VNM`` are both wrong.
 
         Args:
             channels: aliases (``"quote"``, ``"trade"``, ...) or full wire names.
@@ -724,7 +702,7 @@ class DNSEWebSocketClient:
     # ------------------------------------------------------------------
     # Main loop / reconnect
     # ------------------------------------------------------------------
-    async def run(self, handler: Callable[[str, dict], Any]) -> None:
+    async def run(self, handler: Callable[[str, Dict[str, Any]], Any]) -> None:
         """Run until the connection ends and reconnection is exhausted."""
         self._message_handler = handler
         while self._running:

@@ -2,6 +2,58 @@
 
 All notable changes to this project will be documented in this file.
 
+### v3.12.0 - DNSE WS/REST hardening (2026-12-19)
+
+**DNSE WebSocket (`vnbroker/connector/dnse/websocket.py`)**
+
+- Public callback API: `DNSEWebSocketClient(config, on_message=...)` (keyword-only)
+  and `set_message_handler(handler)` (`None` removes it). `run(handler)` and the
+  legacy `_message_handler` attribute keep working; sync handlers run directly,
+  coroutine handlers are awaited.
+- `PONG_DEADLINE_SECONDS` is now enforced: a pong that cannot be sent within the
+  deadline closes the socket, and the reader loop performs the reconnect.
+- `connection_expired` (8h session limit) now closes the socket so the reader
+  loop reconnects; it used to only log.
+- A reconnect cancels the previous heartbeat/reader tasks, so exactly one of
+  each stays alive (a caller-invoked `connect()` no longer leaks a second
+  reader/heartbeat).
+- Data frames are dispatched through a bounded FIFO queue (`MessageDispatcher`,
+  max 1000, one consumer): a slow handler no longer blocks reading or ponging.
+  A full queue drops the frame and counts it (`dropped`) instead of blocking;
+  a handler exception does not kill the consumer.
+- Channel helpers moved to `vnbroker/connector/dnse/ws_channels.py` (re-exported
+  from `websocket.py`); `DNSEConfig` gained a Google-style docstring and
+  `from_env()` (`DNSE_API_KEY`, `DNSE_API_SECRET`, optional `DNSE_BASE_URL`);
+  `subscribe()` documents the wire format `{prefix}.{mid}.{encoding}`
+  (`tick.G1.json`, `top_price.G1.json`, `ohlc.1.json`; symbols travel in
+  `symbols`, never in the channel name).
+
+**DNSE REST/core**
+
+- `DNSEHttpClient` keeps one lazy pooled `requests.Session`
+  (`HTTPAdapter(pool_connections=10, pool_maxsize=20)`) and exposes
+  `last_rate_limit` from `X-RateLimit-Limit/Remaining/Reset` (missing headers
+  are absent keys, never `KeyError`; error responses are captured too).
+  `DNSEClient` exposes `last_rate_limit` and `close()`.
+- The async limiter now receives `Config.RATE_LIMIT_RPM / 60.0`: the shared
+  registry takes **tokens per second**, so the old code was 60x faster than the
+  configured budget. `.env.example` RPM comment aligned with the 300 default.
+- Sync limiter stays **disabled by default** (documented): enabling it would
+  throttle every sync consumer without a measured requirement; opt in with
+  `configure_rate_limiter()`.
+
+**⚠️ BREAKING - DNSE company/finance stubs (migration)**
+
+- `DNSECompany` and `DNSEFinance` now raise `NotImplementedError` from every
+  data method instead of returning an empty DataFrame. An empty frame was
+  indistinguishable from "no data" and hid the unsupported provider.
+- Migration: callers that used `DNSECompany`/`DNSEFinance` directly must catch
+  `NotImplementedError` or use another source (VCI, KBS, TCBS). The public
+  `Company(source="DNSE")` facade still falls back automatically and
+  `Finance(source="DNSE")` still loads KBS directly - no change there.
+- Semver note: this breaking change ships in a minor (3.12.0) per the plan; a
+  strict-semver owner may renumber to 4.0.0 before publishing.
+
 ### v3.11.1 - workflow-dev-loop skill, coordinator overlay (docs-only, 2026-12-03)
 
 - New: `.opencode/skills/workflow-dev-loop/SKILL.md` (124 lines) — 9-step loop tuned for vnbroker (main-base, check-overlap, check_all.ps1, broker-risk) + coordinator overlay (Mode A workstreams, brief-contract, rate-limit replacement, media-input exception).

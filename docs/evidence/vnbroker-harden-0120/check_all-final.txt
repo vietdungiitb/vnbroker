@@ -1,0 +1,57 @@
+﻿[PRE ] kiem tra tool: ruff, mypy, pytest ...
+[PRE ] ok.
+
+=== SELF-TEST GATE MOI ===
+  [SELFTEST] lessons-selftest: PASS | check_lessons SELF-TEST PASS: 9 case theo dac ta.
+  [SELFTEST] tcbs-bodies-selftest: PASS | check_tcbs_bodies SELF-TEST PASS: 10 case theo dac ta.
+  [SELFTEST] provider-consistency-selftest: PASS | self-test OK
+
+[RUN ] ruff-src ...
+[PASS     ] ruff-src  exit=0  1.5s  All checks passed!
+[RUN ] ruff-tests-all ...
+[KNOWN-RED] ruff-tests-all  exit=1  1.6s  Found 13 errors.
+[RUN ] version-sync ...
+[PASS     ] version-sync  exit=0  1.6s  version-sync OK: 3.12.0 (pyproject, README, CLAUDE.md, config.py, tests/, dist metadata)
+[RUN ] lessons ...
+[PASS     ] lessons  exit=0  1.4s  check_lessons: 6 file | 26/40 lesson | broker-risk.md 120d/7bai ┬╖ evidence.md 120d/7ba...
+[RUN ] tcbs-coverage ...
+[PASS     ] tcbs-coverage  exit=0  1.5s  spec sha256 : 7f97d27bde1c6f4b9fb4168bd4ee18c8e9a27fd35e515e3348244e3d2742bd4a  (KHOOP)
+[RUN ] tcbs-bodies ...
+[PASS     ] tcbs-bodies  exit=0  2.0s  lech da biet (baseline): 0
+[RUN ] provider-consistency ...
+[PASS     ] provider-consistency  exit=0  5.1s  OK: khong co vi pham nao.
+[RUN ] mypy-baseline ...
+[FAIL     ] mypy-baseline  exit=1  30.3s  + vnbroker/core/utils/user_agent.py :: Argument 1 to "dict" has incompatible type "str ...
+[RUN ] encoding ...
+[PASS     ] encoding  exit=0  1.7s  OK: 482 file, khong co mojibake.
+[RUN ] pytest-contract ...
+[PASS     ] pytest-contract  exit=0  61.9s  ============================ 153 passed in 58.03s =============================
+[RUN ] pytest-full ...
+[FAIL     ] pytest-full  exit=1  184.5s  = 1 failed, 2416 passed, 31 skipped, 30 warnings, 3 subtests passed in 178.87s (0:02:58) =
+
+=== TONG KET GATE ===
+
+Gate                 Status    Detail                                                                                  
+----                 ------    ------                                                                                  
+ruff-src             PASS      All checks passed!                                                                      
+ruff-tests-all       KNOWN-RED Found 13 errors.                                                                        
+version-sync         PASS      version-sync OK: 3.12.0 (pyproject, README, CLAUDE.md, config.py, tests/, dist metadata)
+lessons              PASS      check_lessons: 6 file | 26/40 lesson | broker-risk.md 120d/7bai ┬╖ evidence.md 120d/7...
+tcbs-coverage        PASS      spec sha256 : 7f97d27bde1c6f4b9fb4168bd4ee18c8e9a27fd35e515e3348244e3d2742bd4a  (KHOOP) 
+tcbs-bodies          PASS      lech da biet (baseline): 0                                                              
+provider-consistency PASS      OK: khong co vi pham nao.                                                               
+mypy-baseline        FAIL      + vnbroker/core/utils/user_agent.py :: Argument 1 to "dict" has incompatible type "st...
+encoding             PASS      OK: 482 file, khong co mojibake.                                                        
+pytest-contract      PASS      ============================ 153 passed in 58.03s =============================         
+pytest-full          FAIL      = 1 failed, 2416 passed, 31 skipped, 30 warnings, 3 subtests passed in 178.87s (0:02:...
+
+
+
+Gate DANG DO SAN o HEAD (khong tinh FAIL, nhung van that):
+  - ruff-tests-all: 13 F401/F841 co san o HEAD (test_tier1_dod.py, vci_proxy_demo.py, test_acb_all_providers.py)
+  - mypy-raw: 1207 loi co san; chi check_mypy_baseline.py moi la gate
+
+CI GITHUB ACTIONS: CHUA CHAY (job bi tu choi khoi dong do billing).
+Ket qua o tren la ket qua LOCAL â?" dung no, dung hieu CI co xanh.
+
+FAIL: 2 gate that dang do. KHONG merge.

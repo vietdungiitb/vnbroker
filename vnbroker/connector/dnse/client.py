@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Dict
 
 import pandas as pd
 
@@ -80,6 +80,15 @@ class DNSEClient(MultiMarketMixin):
             >>> client.post_order("STOCK", payload, trading_token)
         """
         self._http.enable_write(enabled)
+
+    @property
+    def last_rate_limit(self) -> Dict[str, str]:
+        """X-RateLimit-* headers from the latest DNSE response (a copy)."""
+        return self._http.last_rate_limit
+
+    def close(self) -> None:
+        """Close the underlying pooled HTTP session (idempotent)."""
+        self._http.close()
 
     @staticmethod
     def _to_dataframe(payload: Any):
